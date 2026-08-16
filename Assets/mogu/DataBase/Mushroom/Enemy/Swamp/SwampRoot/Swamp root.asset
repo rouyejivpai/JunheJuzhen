@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: Swamp root
+  m_EditorClassIdentifier: 
+  unitName: "\u6CBC\u6CFD\u9644\u5C5E\u6839"
+  icon: {fileID: 1161449621, guid: c80bcc1a406398f4faab7ac4882170a7, type: 3}
+  prefab: {fileID: 5012317567089919185, guid: c35e99f77f44d38499fedb0ecaec4efe, type: 3}
+  maxHealth: 200
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 0
+  maxStore: 100
+  camp: 1
+  cost: 0
+  buildTime: 0
+  Skills:
+  - {fileID: 11400000, guid: b90256fa966992a419c0281937ed3543, type: 2}
+  behaviors: []

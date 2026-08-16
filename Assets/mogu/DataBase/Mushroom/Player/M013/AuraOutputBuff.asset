@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a491cbc2d634ad89bd0262e0f66a979, type: 3}
+  m_Name: AuraOutputBuff
+  m_EditorClassIdentifier: 
+  Id: 
+  Name: 
+  Type: 3
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 7
+      heightHint: 7
+      defaultValue: 0
+      entries:
+      - pos: {x: -1, y: 0}
+        value: 10
+      - pos: {x: 0, y: 1}
+        value: 10
+      - pos: {x: 0, y: -1}
+        value: 10
+      - pos: {x: 1, y: 0}
+        value: 10
+      - pos: {x: 0, y: 2}
+        value: 10
+      - pos: {x: -2, y: 0}
+        value: 10
+      - pos: {x: 0, y: -2}
+        value: 10
+      - pos: {x: 2, y: 0}
+        value: 10
+      - pos: {x: 0, y: -3}
+        value: 10
+      - pos: {x: -3, y: 0}
+        value: 10
+      - pos: {x: 0, y: 3}
+        value: 10
+      - pos: {x: 3, y: 0}
+        value: 10
+  showMap: 0
+  auto: 0
+  description: "\u4E3A\u4E0A\u4E0B\u5DE6\u53F3\u56DB\u65B9\u5411\uFF0C\u8DDD\u79BB3\u533A\u57DF\u7684\u5341\u5B57\u533A\u57DF\u63D0\u4F9B10"
+  cost: 20
+  cd: 0
+  targetCount: 0
+  range: 2
+  buffId: aura.grid.output

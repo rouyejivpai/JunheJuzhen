@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45932af29d9458794f26490cce0f296, type: 3}
+  m_Name: AttackAreaSkill
+  m_EditorClassIdentifier: 
+  Id: attack
+  Name: "\u653B\u51FB"
+  Type: 1
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  showMap: 0
+  auto: 0
+  description: "\u653B\u51FB-\u968F\u673A\u6307\u5B9A\u8DDD\u79BB2\u5185\u7684\u654C\u65B9\u5355\u4F4D\uFF0C\u5BF9\u4EE5\u5176\u4E3A\u4E2D\u5FC3\u7684\u5341\u5B57\u533A\u57DF\u9020\u6210{{damage}}\u70B9\u4F24\u5BB3"
+  cost: 100
+  cd: 1.25
+  targetCount: 0
+  damage: 125
+  useProjectile: 1
+  animation: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: 42c7d95c34078414cb0aa74a5cd1aa7a, type: 3}
+  projectileDuration: 0.25
+  resolveDamageOnProjectileEnd: 1
+  PlayOptions:
+    mode: 1
+    startOffset: {x: 0, y: 0}
+    endOffset: {x: 0, y: 0}
+    duration: 1
+    ease: 1
+    arcHeight: 4
+    autoRotate: 0
+  ExplosionEffectPrefab: {fileID: 7625079790064209413, guid: 5c9b5404a8aa1d546bd911787530b3e2,
+    type: 3}

@@ -1,6 +1,4 @@
-﻿
-
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace Tools.Runtime.Gameplay.Tilemap
@@ -24,6 +22,12 @@ namespace Tools.Runtime.Gameplay.Tilemap
             Y = y;
         }
 
+        public GridVector(Vector2Int vector)
+        {
+            X = vector.x;
+            Y = vector.y;
+        }
+
         public Vector3Int ToCell() => new Vector3Int(X, Y, 0);
 
         public static GridVector FromCell(Vector3Int cell) => new GridVector(cell.x, cell.y);
@@ -35,6 +39,32 @@ namespace Tools.Runtime.Gameplay.Tilemap
         public static bool operator ==(GridVector left, GridVector right) => left.Equals(right);
         public static bool operator !=(GridVector left, GridVector right) => !left.Equals(right);
 
+        public static GridVector operator +(GridVector left, GridVector right)
+            => new GridVector(left.X + right.X, left.Y + right.Y);
+
+        public static GridVector operator -(GridVector left, GridVector right)
+            => new GridVector(left.X - right.X, left.Y - right.Y);
+
+        public static GridVector operator *(GridVector left, int right)
+            => new GridVector(left.X * right, left.Y * right);
+
+        // 隐式转换为 Vector2Int
+        public static implicit operator Vector2Int(GridVector gridVector) => new Vector2Int(gridVector.X, gridVector.Y);
+
+        // 隐式转换为 GridVector
+        public static implicit operator GridVector(Vector2Int vector2Int) => new GridVector(vector2Int.x, vector2Int.y);
+
         public override string ToString() => $"({X},{Y})";
+        
+        //归一化
+        public GridVector Normalized()
+        {
+            if (X == 0 && Y == 0) return new GridVector(0, 0);
+            int gcd =(int) Length();
+            return new GridVector(X / gcd, Y / gcd);
+        }
+        
+        //计算长度
+        public double Length() => Math.Sqrt(X * X + Y * Y);
     }
 }

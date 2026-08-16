@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a587683b04c45bcbe711befcefbe5fa, type: 3}
+  m_Name: ApplyBuffSkill
+  m_EditorClassIdentifier: 
+  Id: applybuff
+  Name: "\u65BD\u52A0\u8D1F\u9762"
+  Type: 0
+  auto: 0
+  description: "\u4F1A\u65BD\u52A0\u8513\u751F\uFF08\u6B7B\u4EA1\u540E\u751F\u6210\u6742\u8349\uFF09"
+  cost: 0
+  targetCount: 0
+  buffId: 60

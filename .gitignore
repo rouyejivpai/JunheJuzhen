@@ -1,0 +1,39 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Ee]xports/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# IDE
+.idea/
+.vs/
+.vscode/
+
+# Visual Studio generated
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.booproj
+*.svd
+*.VC.db
+*.opendb
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Crash reports / backups
+sysinfo.txt
+*.stackdump

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: BadFlower
+  m_EditorClassIdentifier: 
+  id: E005
+  unitName: "\u6076\u4E4B\u82B1"
+  Aka: "\u201C\u62A4\u536B\u201D"
+  type: 0
+  description: "\u4E0D\u6000\u597D\u610F\u7684\u82B1\u6735\uFF0C\u7529\u52A8\u85E4\u8513\u653B\u51FB\uFF1B\u4F1A\u6563\u64AD\u82B1\u7C89\uFF0C\u82B1\u7C89\u843D\u5730\u5904\u4F1A\u751F\u6210\u969C\u788D"
+  icon: {fileID: 21300000, guid: 586f819d7e7c30e47988d10b6ff8babc, type: 3}
+  Sprite: {fileID: 21300000, guid: 586f819d7e7c30e47988d10b6ff8babc, type: 3}
+  animator: {fileID: 0}
+  maxHealth: 150
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 0
+  maxStore: 0
+  camp: 1
+  cost: 0
+  cd: 0
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  Skills:
+  - {fileID: 11400000, guid: 161ac18b519844d45b142b7b7d4f7b33, type: 2}
+  - {fileID: 11400000, guid: 248bc89eb71d3d34fb7233a0e64ea29c, type: 2}
+  behaviors:
+  - {fileID: 11400000, guid: 9d8beb3819e3bdc46ad838fb0417fe95, type: 2}
+  - {fileID: 11400000, guid: 361dff99d8281804aa288e7c57aada89, type: 2}

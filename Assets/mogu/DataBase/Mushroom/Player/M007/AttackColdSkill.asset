@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9fdac3eed043d6a0afee5c0f15aa80, type: 3}
+  m_Name: AttackColdSkill
+  m_EditorClassIdentifier: 
+  Id: attack
+  Name: "\u653B\u51FB"
+  Type: 1
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  showMap: 0
+  auto: 0
+  description: "\u5BF9\u4E00\u683C\u8303\u56F4\u5185\u7684\u4E00\u4E2A\u654C\u4EBA\u9020\u6210{{damage}}\u70B9\u4F24\u5BB3\uFF0C\u5E76\u4F7F\u5176\u83B7\u5F97\u201C\u5BD2\u51B7\u201D\r\n\u201C\u5BD2\u51B7\u201D\uFF1A\u4E0B\u4E00\u6B21\u653B\u51FB\u65E0\u6548\u5316"
+  cost: 50
+  cd: 0.625
+  targetCount: 0
+  damage: 120
+  useProjectile: 1
+  animation: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: 91f085062f3fd6b449138d4c4b7110a9, type: 3}
+  projectileDuration: 0.25
+  resolveDamageOnProjectileEnd: 1
+  PlayOptions:
+    mode: 0
+    startOffset: {x: 0, y: 0}
+    endOffset: {x: 0, y: 0}
+    duration: 0.5
+    ease: 0
+    arcHeight: 0
+    autoRotate: 0

@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b942ac94246d4903a34c70c63bef497b, type: 3}
+  m_Name: SwampSO
+  m_EditorClassIdentifier: 
+  Sprite: {fileID: -882931720, guid: 1ee02c718aaa96a49950e03e5b29ac85, type: 3}

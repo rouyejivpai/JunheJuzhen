@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3d6b2ae87d64b0c8650a5eb3a230039, type: 3}
+  m_Name: InspireBuff
+  m_EditorClassIdentifier: 
+  Id: 1
+  Name: "\u9F13\u821E"
+  Icon: {fileID: 21300000, guid: ac8243e749059eb4bbdde6366ed8fea3, type: 3}
+  Sprite: {fileID: 21300000, guid: 759653a7dfd9edc4daf3604a36f93f84, type: 3}
+  Description: "\u6BCF2\u79D2\u589E\u52A02\u70B9\u751F\u7269\u8D28"
+  Order: 0
+  IsVisible: 1
+  DurationSeconds: 0
+  StackMode: 2
+  MaxStacks: 10
+  StackKey: 
+  intervalSeconds: 2
+  addAmount: 2

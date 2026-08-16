@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef72ab7cdd2347bbb760f7caa7bc663e, type: 3}
+  m_Name: Summon
+  m_EditorClassIdentifier: 
+  targetTime: 20
+  map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 5
+      heightHint: 5
+      defaultValue: 0
+      entries:
+      - pos: {x: 0, y: 2}
+        value: 1
+      - pos: {x: 0, y: 1}
+        value: 1
+      - pos: {x: -1, y: 1}
+        value: 1
+      - pos: {x: -1, y: 0}
+        value: 1
+      - pos: {x: -2, y: 0}
+        value: 1
+      - pos: {x: -1, y: -1}
+        value: 1
+      - pos: {x: 0, y: -1}
+        value: 1
+      - pos: {x: 0, y: -2}
+        value: 1
+      - pos: {x: 1, y: -1}
+        value: 1
+      - pos: {x: 1, y: 0}
+        value: 1
+      - pos: {x: 1, y: 1}
+        value: 1
+      - pos: {x: 2, y: 0}
+        value: 1
+  prefab: {fileID: 0}
+  SummonControl: 0
+  MaxSummonCount: 4

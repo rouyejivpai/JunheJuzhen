@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: MushroomData
+  m_EditorClassIdentifier: 
+  unitName: "\u725B\u809D\u83CC"
+  icon: {fileID: 1494368023, guid: a2b8008dcd306734890ddedb0ea249b4, type: 3}
+  prefab: {fileID: 0}
+  maxHealth: 0
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 0
+  maxStore: 0
+  camp: 0
+  cost: 0
+  buildTime: 0
+  Skills: []
+  behaviors: []

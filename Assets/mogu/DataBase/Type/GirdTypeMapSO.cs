@@ -7,7 +7,7 @@ namespace tools.runtime.gameplay.Buff
 {
     [Serializable]
 
-    [CreateAssetMenu(fileName = "GirdTypeMap", menuName = "Tilemap/GirdTypeMap")]
+    [CreateAssetMenu(fileName = "GirdTypeMapSO", menuName = "Tilemap/GirdTypeMapSO")]
     public class GirdTypeMapSO:GridMap<TypeEnum>
     {
         

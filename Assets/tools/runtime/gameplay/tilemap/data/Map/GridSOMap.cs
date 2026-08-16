@@ -6,8 +6,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
     /// 示例：值为 ScriptableObject 引用的 GridMap。
     /// </summary>
     [CreateAssetMenu(fileName = "GridSOMap", menuName = "Tilemap/Grid SO Map")]
-    public sealed class GridSOMap : GridMap<ScriptableObject>
+    public sealed class GridSoMap : GridMap<ScriptableObject>
     {
     }
 }
-

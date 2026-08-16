@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: anyingu
+  m_EditorClassIdentifier: 
+  unitName: "\u6697\u5F71\u83C7"
+  icon: {fileID: -49018511, guid: 66ab687476d32424e9e7bccdba9c0f68, type: 3}
+  prefab: {fileID: 5012317567089919185, guid: c305936496b4737419dfe1be29e4feae, type: 3}
+  maxHealth: 100
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 50
+  maxStore: 100
+  camp: 1
+  cost: 0
+  buildTime: 0
+  Skills:
+  - {fileID: 11400000, guid: 2c3d93bed8a44c941a77337ea864d31f, type: 2}
+  - {fileID: 11400000, guid: 2ae1a17c100306740832b7f39ecec6f5, type: 2}
+  behaviors:
+  - {fileID: 11400000, guid: 752813c660f244f479a34f6bab19124e, type: 2}

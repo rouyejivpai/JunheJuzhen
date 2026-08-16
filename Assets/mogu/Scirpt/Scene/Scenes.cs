@@ -1,7 +1,11 @@
-﻿namespace Tools.Runtime.Gameplay.Scene
+﻿using Tools.Runtime.SceneFlow;
+
+namespace Tools.Runtime.Gameplay.Scene
 {
-    public class Scenes
+    public enum SceneType
     {
-        
+        MainMenu,
+        Battle,
+        LevelPanel
     }
 }

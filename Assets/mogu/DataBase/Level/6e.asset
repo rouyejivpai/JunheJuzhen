@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24dfd26388b04c1f9d4875aef4472217, type: 3}
+  m_Name: 6e
+  m_EditorClassIdentifier: 
+  widthHint: 10
+  heightHint: 10
+  defaultValue:
+    id: M009
+    So: {fileID: 0}
+  entries:
+  - pos: {x: 1, y: 9}
+    value:
+      id: M009
+      So: {fileID: 0}
+  - pos: {x: 2, y: 9}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 3, y: 7}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 6, y: 9}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 7, y: 7}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 7, y: 5}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 6, y: 4}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 7, y: 3}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 8, y: 4}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 5, y: 4}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 4, y: 4}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 3, y: 2}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 4, y: 1}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 7, y: 1}
+    value:
+      id: E006
+      So: {fileID: 0}
+  - pos: {x: 9, y: 0}
+    value:
+      id: E008
+      So: {fileID: 0}
+  - pos: {x: 9, y: 9}
+    value:
+      id: E008
+      So: {fileID: 0}
+  - pos: {x: 7, y: 4}
+    value:
+      id: E007
+      So: {fileID: 0}
+  - pos: {x: 6, y: 7}
+    value:
+      id: Z001
+      So: {fileID: 0}
+  - pos: {x: 5, y: 5}
+    value:
+      id: Z001
+      So: {fileID: 0}
+  - pos: {x: 6, y: 3}
+    value:
+      id: E003
+      So: {fileID: 0}
+  - pos: {x: 9, y: 5}
+    value:
+      id: E002
+      So: {fileID: 0}

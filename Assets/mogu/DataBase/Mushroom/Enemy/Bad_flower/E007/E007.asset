@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: E007
+  m_EditorClassIdentifier: 
+  id: E007
+  unitName: "\u6076\u4E4B\u82B1-\u5EF6\u5C55\u4F53"
+  Aka: "\u201C\u9A91\u58EB\u201D"
+  type: 0
+  description: "\u4E0D\u6000\u597D\u610F\u7684\u82B1\u6735\uFF0C\u4F1A\u4F7F\u5F97\u6211\u65B9\u5355\u4F4D\u9500\u6BC1\u540E\u4EA7\u751F\u6742\u8349\uFF0C\u6216\u662F\u76F4\u63A5\u79CD\u690D\u6076\u4E4B\u82B1-\u4E1B\u751F\u4F53"
+  icon: {fileID: 21300000, guid: f37205d5fe41dcf46a9ba664082bbadb, type: 3}
+  Sprite: {fileID: 21300000, guid: f37205d5fe41dcf46a9ba664082bbadb, type: 3}
+  animator: {fileID: 0}
+  maxHealth: 100
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 0
+  maxStore: 0
+  camp: 1
+  cost: 0
+  cd: 0
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  Skills:
+  - {fileID: 11400000, guid: 06912da4621497c46b9e89d5edbdd85f, type: 2}
+  - {fileID: 11400000, guid: af57004d31dbe804eb981821ac93951e, type: 2}
+  - {fileID: 11400000, guid: add247610b2109d4789b3abad459b0ff, type: 2}
+  behaviors:
+  - {fileID: 11400000, guid: a99c89695a59c094aaeac423bce46690, type: 2}
+  - {fileID: 11400000, guid: 5d30f43b554fec64fa94e18e9faaca90, type: 2}
+  - {fileID: 11400000, guid: a749ad5e7192df341878b78adbd1994b, type: 2}

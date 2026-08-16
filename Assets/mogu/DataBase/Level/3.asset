@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50078657000e4b23b345da0b93805e0e, type: 3}
+  m_Name: 3
+  m_EditorClassIdentifier: 
+  MapConfig:
+    width: 10
+    height: 10
+    tileSize: {x: 3, y: 3}
+    center: 1
+    maptype: 1
+  enemyMapSo: {fileID: 11400000, guid: f274ffafef79f354d86a0325374e8f83, type: 2}
+  girdTypeMapSo: {fileID: 11400000, guid: df65bc42645e30343b7a36920dbb032f, type: 2}

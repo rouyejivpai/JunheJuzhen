@@ -29,12 +29,13 @@ namespace Tools.Runtime.Gameplay
 
         public override bool check(UnitController unit)
         {
-
+            base.check(unit);
+            return true;
         }
 
         public override void execute(UnitController unit)
         {
-
+            unit.combat.TryCastSkill("UpgradeSummon",skillContext);
         }
     }
 }

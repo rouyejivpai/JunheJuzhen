@@ -1,53 +1,59 @@
 ﻿using Tools.Core;
+using Tools.Runtime.Gameplay.Manager;
 using Tools.Runtime.SceneFlow;
 using UnityEngine;
 
 namespace Tools.Runtime.Gameplay.Scene
 {
-    [CreateAssetMenu(fileName = "LevelSceneSO", menuName = "SceneSO/LevelSceneSO")]
-    public class LevelSceneSO:SceneSO
+    
+
+    public class LevelScene:baseScene
     {
-        
-
-
-        public override Iscene create()
-        {
-            return new LevelScene(this);
-        }
-    }
-
-    public class LevelScene:scene
-    {
-        public LevelScene(SceneSO sceneSO) : base(sceneSO)
+        public LevelScene()
         {
         }
 
-        public  void OnEnter()
+        public  override  void OnEnter()
         {
+            Services.Get<AudioManager>().play("Level");
+            var PLAYING = Services.Get<RuntimeData>().PLAYING;
+            if (!PLAYING)
+            {
+                Services.Get<RuntimeData>().Init();
+                Services.Get<RuntimeData>().PLAYING = true;
+            }
+            else
+            {
+                Services.Get<RuntimeData>().load();
+            }
             //获取当前关卡数据
             var l = Services.Get<RuntimeData>().level;
             if (l==0)
             {
+                
                 //直接进入教学关
-                
-                
-            }
-            else
-            {
-                //进入正常关卡列表
-                
+               Services.Get<SceneController>().Switchto(new TeachScene());
+               // var levelConfig = Services.Get<LevelManager>().TestlevelConfig;
+               // Services.Get<SceneController>().Switchto(new fightScene(levelConfig));
+                return;
                 
             }
+            
+            Debug.Log("进入选关");
+            //进入关卡界面
+            Services.Get<SceneController>().Switchto("LevelPanel");
+            Services.Get<LevelManager>().UpateLevelUI();
+            
         }
 
-        public void OnUpdate()
+        public override  void OnUpdate()
         {
-            throw new System.NotImplementedException();
+           
         }
 
-        public void OnExit()
+        public override void OnExit()
         {
-            throw new System.NotImplementedException();
+            
         }
     }
 }

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ec0d9b4c0a41909afa18d8b4acfafc, type: 3}
+  m_Name: DamageReduceBuff
+  m_EditorClassIdentifier: 
+  Id: 123
+  Name: "\u539A\u91CD"
+  Icon: {fileID: 21300000, guid: 1321c5a577fffc64ba87838566e21e43, type: 3}
+  Description: "\u4E0B\u4E00\u6B21\u53D7\u5230\u4F24\u5BB3\u51CF\u5C11{}\u70B9"
+  Order: 0
+  IsVisible: 1
+  DurationSeconds: 0
+  StackMode: 2
+  MaxStacks: 2
+  StackKey: 
+  reduceAmount: 10

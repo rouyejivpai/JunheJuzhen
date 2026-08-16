@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9fbb8c8bc7b4f618608db8f52367f68, type: 3}
+  m_Name: PiercingAttackSkill
+  m_EditorClassIdentifier: 
+  Id: ' PiercingAttack'
+  Name: "\u7A7F\u523A\u653B\u51FB"
+  Type: 1
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  showMap: 0
+  auto: 0
+  description: "\u9009\u62E9\u81EA\u8EAB\u76F8\u90BB2\u683C\u8303\u56F4\u5185\u7684\u4E00\u4E2A\u654C\u65B9\u5355\u4F4D\uFF0C\u5BF9\u8303\u56F4\u5185\u8FD9\u4E2A\u65B9\u5411\u4E0A\u7684\u6240\u6709\u654C\u65B9\u5355\u4F4D\u9020\u6210{{damage}}\u70B9\u4F24\u5BB3"
+  cost: 20
+  cd: 0.25
+  targetCount: 0
+  damage: 40
+  useProjectile: 0
+  animation: {fileID: 0}
+  projectileSprite: {fileID: 21300000, guid: c4ede55c9cfa30e42bd678dd324f812d, type: 3}
+  projectileDuration: 0.25
+  resolveDamageOnProjectileEnd: 1
+  PlayOptions:
+    mode: 0
+    startOffset: {x: 0, y: 0}
+    endOffset: {x: 0, y: 0}
+    duration: 0.25
+    ease: 0
+    arcHeight: 0
+    autoRotate: 1

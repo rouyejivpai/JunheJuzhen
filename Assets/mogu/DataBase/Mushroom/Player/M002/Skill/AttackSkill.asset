@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 034351d681aa44a5915f8e7a3d78c113, type: 3}
+  m_Name: AttackSkill
+  m_EditorClassIdentifier: 
+  Id: attack
+  Name: "\u653B\u51FB"
+  Type: 1
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 8
+      heightHint: 8
+      defaultValue: 0
+      entries: []
+  showMap: 0
+  auto: 0
+  description: "\u5BF91\u683C\u8303\u56F4\u5185\u76841\u4E2A\u654C\u4EBA\u9020\u6210{{damage}}\u70B9\u4F24\u5BB3"
+  cost: 20
+  cd: 0.25
+  targetCount: 1
+  damage: 20
+  useProjectile: 0
+  animation: {fileID: 7400000, guid: 897cf020af3d3b645864ec0aec3db541, type: 2}
+  projectileSprite: {fileID: 21300000, guid: cf31f442e7da98d4f9d2bc295ebd4c93, type: 3}
+  projectileDuration: 0.25
+  resolveDamageOnProjectileEnd: 1
+  PlayOptions:
+    mode: 1
+    startOffset: {x: 0, y: 1}
+    endOffset: {x: 0, y: 1}
+    duration: 0.5
+    ease: 1
+    arcHeight: 0
+    autoRotate: 0

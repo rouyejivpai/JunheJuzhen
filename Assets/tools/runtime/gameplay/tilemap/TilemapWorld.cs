@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using Tools.Core;
+using Tools.Runtime.Gameplay.Manager;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -71,7 +73,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
         {
             Services.Register(this);
             Init();
-            LoadMapConfig(mapconfig);
+            
         }
         /// <summary>
         /// 初始化两层根节点
@@ -107,7 +109,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
         /// </summary>
         public void LoadMapConfig(MapConfig config)
         {
-
+            mapconfig = config;
             //单元格大小预处理
             SpriteRenderer sr = girdPrefab.GetComponent<SpriteRenderer>();
             if (sr == null) return;
@@ -154,7 +156,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
                     
                     grid.transform.localPosition = worldPos;
 
-                    ///进入单元格字典映射
+                    // 进入单元格字典映射
                     Gridmaps[new GridVector(i, j)] = grid.GetComponent<Grid>();
                     grid.GetComponent<Grid>().Pos = new GridVector(i, j);
                 }
@@ -162,6 +164,8 @@ namespace Tools.Runtime.Gameplay.Tilemap
             //初始化每个单元格的邻居关系
             InitializeNeighbors();
         }
+        
+        
         
         /// <summary>
         /// 初始化每个单元格的邻居关系
@@ -206,6 +210,18 @@ namespace Tools.Runtime.Gameplay.Tilemap
                return null;
            }
 
+           //单位大小预处理
+           SpriteRenderer sr = pre.GetComponent<SpriteRenderer>();
+           
+           Sprite sprite = sr.sprite;
+           Vector2 pixelSize = sprite.rect.size; 
+           float ppu = sprite.pixelsPerUnit; 
+           Vector2 worldSize = pixelSize / ppu;
+           Vector2 targetSize= mapconfig.tileSize;
+           Vector3 scale = new Vector3( targetSize.x / worldSize.x, targetSize.y / worldSize.y, 1f );
+           girdPrefab.transform.localScale = scale;
+           
+           
            //生成物体
            GameObject entityGo = Instantiate(pre, entityRoot.transform);
            entityGo.transform.SetParent(entityRoot.transform);
@@ -233,8 +249,8 @@ namespace Tools.Runtime.Gameplay.Tilemap
             entity.Moveto(targrid);
             targrid.into(entity);
             //实体动画
-            GameObject GO= entity.gameObject;//获取物体
-            GO.transform.DOMove(targrid.transform.position, secondsPerCell).SetEase(moveEase);
+            GameObject go = entity.gameObject; // 获取物体
+            go.transform.DOMove(targrid.transform.position, secondsPerCell).SetEase(moveEase);
             
         }
 
@@ -243,47 +259,116 @@ namespace Tools.Runtime.Gameplay.Tilemap
         ///</summary>
         public void Despawn(GridEntity entity)
         {           
+            
             //逻辑更新
             Grid grid = entity.CurrentGrid;
             grid.outto(entity);
             Entities.Remove(entity);
             //销毁物体
-            Destroy(entity.gameObject);
+           // Destroy(entity.gameObject);
         }   
         
         /// <summary>
         /// 获取范围单元格表（宽度搜索）
         /// </summary>
-        public List<Grid> GetGridsInRange(Grid center, int range =1)
+        public List<Grid> GetGridsInRange(Grid center, int range = 1,int leastRange = 0,Boolean outAir = true)
         {
-            List<Grid> result = new List<Grid>();
-            Queue<Grid> queue = new Queue<Grid>();
-            HashSet<Grid> visited = new HashSet<Grid>();
+            var result = new List<Grid>();
+            if (center == null) return result;
 
-            Grid startGrid=center;
+            var queue = new Queue<Grid>();
+            var visited = new HashSet<Grid>();
 
-            queue.Enqueue(startGrid);
-            visited.Add(startGrid);
+            queue.Enqueue(center);
+            visited.Add(center);
 
             while (queue.Count > 0)
             {
                 var current = queue.Dequeue();
+                if (current == null) continue;
+
                 result.Add(current);
 
-                foreach (var neighbor in current.Neighbors)
+                // 防御：neighbors 可能尚未初始化或被意外置空
+                var neighbors = current.Neighbors;
+                if (neighbors == null) continue;
+
+                foreach (var neighbor in neighbors)
                 {
-                    if (neighbor != null && !visited.Contains(neighbor) && GetDistance(center, neighbor) <= range)
-                    {
-                        queue.Enqueue(neighbor);
-                        visited.Add(neighbor);
-                    }
+                    if (neighbor == null) continue;
+                    if (visited.Contains(neighbor)) continue;
+                    if (GetDistance(center, neighbor) > range||GetDistance(center, neighbor)<leastRange) continue;
+
+                    queue.Enqueue(neighbor);
+                    visited.Add(neighbor);
                 }
+            }
+
+            return result.Where(gird=> !outAir || !gird.isAir).ToList();
+        }
+
+        //获取范围单位表
+        public List<GridEntity> GetEntitiesInRange(Grid center, int range = 1,int leastRange = 0)
+        {
+            var girdList = GetGridsInRange(center, range, leastRange);
+            var result = new List<GridEntity>();
+            foreach (var grid in girdList)
+            {
+                if (grid.Entities == null) continue;
+                foreach (var entity in grid.Entities)
+                {
+                    if (entity == null) continue;
+                    result.Add(entity);
+                }
+            }
+            return result;
+        }
+        
+        //根据自定义规则获取单元格表
+        //参数是一个函数，输入一个单元格，输出一个bool，表示是否满足条件
+        public List<Grid> GetGridBy(Func<Grid, bool> predicate, int maxCount = int.MaxValue)
+        {
+            var result = new List<Grid>();
+            if (predicate == null) return result;
+            if (Gridmaps == null) return result;
+
+            if (maxCount <= 0) return result;
+
+            foreach (var grid in Gridmaps.Values)
+            {
+                if (grid == null) continue;
+
+                if (!predicate(grid))
+                    continue;
+
+                result.Add(grid);
+                if (result.Count >= maxCount)
+                    break;
             }
 
             return result;
         }
 
+        //根据自定义规则排序单元格表
+        // 默认按坐标（y 再 x）排序；也可传入自定义比较器。
+        public List<Grid> SortBy(List<Grid> grids = null, Comparison<Grid> comparison = null)
+        {
+            // 如果未传入 grids，则默认对当前世界的所有格子排序
+            List<Grid> list;
+            if (grids != null) return null;
+            if (Gridmaps != null) return null;
+            
+            list = new List<Grid>();
+            
 
+            // 移除空引用，避免排序时 NRE
+            list.RemoveAll(g => g == null);
+
+            
+
+            list.Sort(comparison);
+            return list;
+        }
         /// <summary>
         /// 获取两点距离（曼哈顿距离）
         /// </summary> <param name="a"></param>
@@ -291,6 +376,81 @@ namespace Tools.Runtime.Gameplay.Tilemap
         public int GetDistance(Grid a, Grid b)
         {
             return Mathf.Abs(a.Pos.X - b.Pos.X) + Mathf.Abs(a.Pos.Y - b.Pos.Y);
+        }
+        
+        
+        
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="center"></param>
+        /// <param name="map"></param>
+        /// <param name="outAir"></param>
+        /// <returns></returns>
+        //获取根据映射表获取单元格列表
+        public List<Grid> GetGridsInMap(Grid center, SparseGridIntMapRef map,Boolean outAir = true)
+        {
+           var pos = center.Pos;
+           var result = new List<Grid>();
+           foreach (var entry in map.inline.Entries)
+           {
+               var grid = GetGridAt(pos+new GridVector(entry.pos));
+               if (grid != null)
+               {
+                     result.Add(grid);
+               }
+           }
+           
+           return result.Where(gird=> !outAir || !gird.isAir).ToList();
+        }
+        
+        //安全的获取目标单元格
+        public Grid GetGridAt(GridVector pos)
+        {
+            if (Gridmaps == null)
+            {
+#if UNITY_EDITOR
+                Debug.LogWarning("TilemapWorld.GetGridAt: Gridmaps 未初始化");
+#endif
+                return null;
+            }
+
+            if (Gridmaps.TryGetValue(pos, out var grid))
+                return grid;
+
+            return null;
+        }
+        
+        /// <summary>
+        /// 将格子坐标映射到世界坐标（使用 Gridmaps 中对应 Grid 的 transform.position）。
+        /// 取不到时返回 false。
+        /// </summary>
+        public bool TryGetWorldPosition(GridVector pos, out Vector3 worldPos)
+        {
+            worldPos = default;
+            var g = GetGridAt(pos);
+            if (g == null) return false;
+            worldPos = g.transform.position;
+            return true;
+        }
+
+        public void Clear()
+        {
+            //清除所有东西
+                foreach (var entity in Entities)
+                {
+                    if (entity != null)
+                        Destroy(entity.gameObject);
+                }
+                Entities.Clear();
+                
+                foreach (var grid in Gridmaps.Values)
+                {
+                    if (grid != null)
+                        Destroy(grid.gameObject);
+                }
+                Gridmaps.Clear();
         }
     }
 }

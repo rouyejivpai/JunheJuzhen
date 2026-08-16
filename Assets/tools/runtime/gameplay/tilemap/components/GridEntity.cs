@@ -1,4 +1,4 @@
-﻿using UnityEditor.Tilemaps;
+﻿
 using UnityEngine;
 
 namespace Tools.Runtime.Gameplay.Tilemap
@@ -13,12 +13,14 @@ namespace Tools.Runtime.Gameplay.Tilemap
     public class GridEntity : MonoBehaviour
     {
         //坐标
-        [SerializeField] public GridVector Pos;
+        [SerializeField] public GridVector Pos=>  CurrentGrid.Pos;
         //当前所在格子引用
         public Grid CurrentGrid;
+        public GridCell CurrentGridCell=>(GridCell)CurrentGrid;
         //是否挤占整个格子 阻挡
         [SerializeField] public bool isfull = true;
-        
+        //方向
+        [SerializeField] public Dir dir;
         /// <summary>
         /// 实体移动的逻辑更新
         /// </summary>

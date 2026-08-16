@@ -17,7 +17,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
         [Serializable]
         public struct Entry
         {
-            public GridVector pos;
+            public Vector2Int pos;
             public T value;
         }
 
@@ -43,7 +43,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
             for (int i = 0; i < entries.Count; i++)
             {
                 var e = entries[i];
-                _cache[e.pos] = e.value;
+                _cache[new GridVector(e.pos.x, e.pos.y)] = e.value;
             }
 
             _dirty = false;
@@ -74,15 +74,15 @@ namespace Tools.Runtime.Gameplay.Tilemap
 
             for (int i = 0; i < entries.Count; i++)
             {
-                if (entries[i].pos == pos)
+                if (entries[i].pos.x == pos.X && entries[i].pos.y == pos.Y)
                 {
-                    entries[i] = new Entry { pos = pos, value = value };
+                    entries[i] = new Entry { pos = new Vector2Int(pos.X, pos.Y), value = value };
                     MarkDirty();
                     return;
                 }
             }
 
-            entries.Add(new Entry { pos = pos, value = value });
+            entries.Add(new Entry { pos = new Vector2Int(pos.X, pos.Y), value = value });
             MarkDirty();
         }
 
@@ -90,7 +90,7 @@ namespace Tools.Runtime.Gameplay.Tilemap
         {
             for (int i = 0; i < entries.Count; i++)
             {
-                if (entries[i].pos == pos)
+                if (entries[i].pos.x == pos.X && entries[i].pos.y == pos.Y)
                 {
                     entries.RemoveAt(i);
                     MarkDirty();

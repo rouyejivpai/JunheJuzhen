@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: M007
+  m_EditorClassIdentifier: 
+  id: M007
+  unitName: "\u795E\u7ECF\u963B\u6EDE\u83CC"
+  Aka: "\u5178\u793C\u5B98"
+  type: 0
+  description: "\u7528\u4E8E\u51CF\u7F13\u654C\u4EBA\u6563\u64AD\u6050\u614C\u7684\u6B65\u4F10\r\n\u795E\u7ECF\u963B\u6EDE\u6548\u679C\u6709\u6982\u7387\u5728\u884C\u533B\u8EAB\u4E0A\u751F\u6548\uFF0C\u4FDD\u6301\u51B7\u9759\uFF0C\u975E\u653F\u5E9C\u6388\u6743\u7684\u5F02\u5E38\u751F\u7269\u53CD\u5E94\u4F1A\u5728\u4E94\u5206\u949F\u5185\u6D88\u9000"
+  icon: {fileID: 21300000, guid: f334c78b52872944f9bef34e0b684261, type: 3}
+  Sprite: {fileID: 21300000, guid: f334c78b52872944f9bef34e0b684261, type: 3}
+  animator: {fileID: 0}
+  maxHealth: 100
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 0
+  maxStore: 60
+  camp: 0
+  cost: 150
+  cd: 20
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 3
+      heightHint: 3
+      defaultValue: 0
+      entries:
+      - pos: {x: 0, y: 1}
+        value: 1
+      - pos: {x: -1, y: 0}
+        value: 1
+      - pos: {x: 0, y: -1}
+        value: 1
+      - pos: {x: 1, y: 0}
+        value: 1
+  Skills:
+  - {fileID: 11400000, guid: 2f71062cd37f344448247f87af649d3a, type: 2}
+  behaviors:
+  - {fileID: 11400000, guid: 11f28c8218d58444987d06898769be94, type: 2}

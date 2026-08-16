@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 0
   companyName: DefaultCompany
-  productName: "2D\u8BD5\u9A8C\u5BA4"
+  productName: "\u83CC\u6838\u77E9\u9635"
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -162,7 +162,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
     Android: com.tfbgames.towerdefense
-    Standalone: com.DefaultCompany.2D---------
+    Standalone: com.DefaultCompany.------------
     iPhone: com.tfbgames.towerdefense
   buildNumber:
     Standalone: 0
@@ -289,10 +289,10 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: da55ea351339347598f357c9e0490d9b, type: 3}
+      m_Icon: {fileID: 2800000, guid: 8753732c52e8dc747b951b67ef584ea1, type: 3}
       m_Width: 128
       m_Height: 128
-      m_Kind: 34750
+      m_Kind: 0
   m_BuildTargetPlatformIcons: []
   m_BuildTargetBatching: []
   m_BuildTargetShaderSettings: []
@@ -661,7 +661,7 @@ PlayerSettings:
     tvOS: 1
   incrementalIl2cppBuild: {}
   suppressCommonWarnings: 1
-  allowUnsafeCode: 0
+  allowUnsafeCode: 1
   useDeterministicCompilation: 1
   additionalIl2CppArgs: 
   scriptingRuntimeVersion: 1

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189eaf7de7084504816ce93f6f6f5c52, type: 3}
+  m_Name: Swamp leaves
+  m_EditorClassIdentifier: 
+  unitName: "\u6CBC\u6CFD\u53F6"
+  icon: {fileID: -49018511, guid: 66ab687476d32424e9e7bccdba9c0f68, type: 3}
+  prefab: {fileID: 5012317567089919185, guid: c9ad822ef83fd0f46a7275570365084e, type: 3}
+  maxHealth: 50
+  moveSpeed: 0
+  attackRange: 0
+  attackDamage: 25
+  maxStore: 50
+  camp: 1
+  cost: 0
+  buildTime: 0
+  Skills:
+  - {fileID: 11400000, guid: 6eb1883d700449d4083d92e0601b9215, type: 2}
+  - {fileID: 11400000, guid: 327b25b33a1b69f49a7a3afa1ec039bc, type: 2}
+  behaviors:
+  - {fileID: 11400000, guid: 8b071ebf88abafb489628f477531f38b, type: 2}

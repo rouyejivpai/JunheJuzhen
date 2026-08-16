@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c688aa6b3ed4e01b78025f3fd10f41b, type: 3}
+  m_Name: SummonSkill
+  m_EditorClassIdentifier: 
+  Id: summon
+  Name: "\u53EC\u5524"
+  Type: 0
+  auto: 0
+  description: "\u53EC\u5524\u6076\u4E4B\u82B1"
+  cost: 0
+  targetCount: 0
+  distance: 3
+  summonId: E006

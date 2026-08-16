@@ -40,9 +40,9 @@ MonoBehaviour:
       secondary: 0
     - action: 6
       name: "\u786E\u8BA4"
-      primary: 97
+      primary: 323
       secondary: 0
     - action: 7
       name: "\u53D6\u6D88"
-      primary: 0
+      primary: 324
       secondary: 0

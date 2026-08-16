@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20b22f9663e6467bb8ce4859f220bb84, type: 3}
+  m_Name: BoomSkill
+  m_EditorClassIdentifier: 
+  Id: boom
+  Name: "\u7206\u70B8"
+  Type: 0
+  Map:
+    asset: {fileID: 0}
+    inline:
+      widthHint: 3
+      heightHint: 3
+      defaultValue: 0
+      entries:
+      - pos: {x: -1, y: 1}
+        value: 1
+      - pos: {x: -1, y: 0}
+        value: 1
+      - pos: {x: -1, y: -1}
+        value: 1
+      - pos: {x: 0, y: -1}
+        value: 1
+      - pos: {x: 1, y: -1}
+        value: 1
+      - pos: {x: 1, y: 0}
+        value: 1
+      - pos: {x: 1, y: 1}
+        value: 1
+      - pos: {x: 0, y: 1}
+        value: 1
+  showMap: 0
+  auto: 1
+  description: "\u5BF9\u4E00\u683C\u8303\u56F4\u5185\u7684\u6240\u6709\u654C\u4EBA\u9020\u6210{{damage}}\u70B9\u4F24\u5BB3\uFF0C\u968F\u540E\u81EA\u8EAB\u9500\u6BC1"
+  cost: 20
+  cd: 0
+  targetCount: 0
+  range: 1
+  damage: 200
+  targetTime: 0
+  EffectPrefab: {fileID: 1873597172902616139, guid: 2eccf0e7056088941b76bbeae8b52abe,
+    type: 3}

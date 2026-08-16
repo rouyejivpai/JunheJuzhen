@@ -5,12 +5,16 @@ using Tools.Runtime.SceneFlow;
 
 namespace Tools.Runtime.Gameplay.Scene
 {
-    public class TeschScene:baseScene
+    public class TeachScene:baseScene
     {
         public override void OnEnter()
         {
+            Services.Get<LevelManager>().countdownText.gameObject.SetActive(false);
+            Services.Get<SceneController>().open("battleScene");
            var teach= Services.Get<TeachManager>();
            teach.Init();
+           Services.Get<AudioManager>().play("fight0");
+           
         }
 
         public override void OnUpdate()
@@ -22,6 +26,7 @@ namespace Tools.Runtime.Gameplay.Scene
         {
             Services.Get<SceneController>().close("teach");
             Services.Get<TilemapWorld>().Clear();
+            //Services.Get<LevelManager>().countdownText.gameObject.SetActive(true);
         }
     }
 }

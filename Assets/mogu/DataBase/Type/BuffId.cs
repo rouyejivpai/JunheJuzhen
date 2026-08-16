@@ -17,5 +17,13 @@
         FloatBuff = 30,
 
         DamageReduce = 40,
+        
+        Cold = 50,
+        
+        Spread = 60,
+        
+        Cry = 70,
+        
+        
     }
 }

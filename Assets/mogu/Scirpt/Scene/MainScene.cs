@@ -8,24 +8,25 @@ namespace Tools.Runtime.Gameplay.Scene
 
 	public class MainScene:baseScene
     {
-        public MainScene(SceneSO sceneSO)
+        public MainScene()
         {
             
         }
 
-        public  void OnEnter()
+        public override void OnEnter()
         {
-           
+           Services.Get<SceneController>().Switchto("MainMenu");
+           Services.Get<AudioManager>().play("Main");
         }
 
-        public void OnUpdate()
+        public override void OnUpdate()
         {
-            throw new System.NotImplementedException();
+            
         }
 
-        public void OnExit()
+        public override void OnExit()
         {
-            throw new System.NotImplementedException();
+            Services.Get<SceneController>().close("MainMenu");
         }
     }
 }

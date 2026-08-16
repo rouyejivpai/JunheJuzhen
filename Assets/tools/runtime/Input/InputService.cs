@@ -1,4 +1,4 @@
-﻿    using System;
+﻿using System;
 using System.Collections.Generic;
 using Tools.Core;
 using Tools.Runtime.Inputing.Rebinding;
@@ -17,9 +17,12 @@ namespace Tools.tools.Runtime.Input
         public InputBindingsProfile bindingsProfile=>bindingsAsset.Profile;
         public Dictionary<InputActionId,Action> Actions = new Dictionary<InputActionId,Action>();
         [Header("相机引用")]
-        public Camera camera;
-        [Header("鼠标相关")] 
+        public new Camera camera;
+        [Header("鼠标相关")]
         public GameObject TragetGameObject;
+        public Action<GameObject> OnMouseTargetChanged;
+        public List<GameObject> TargetGameObjects = new List<GameObject>();
+        public Action<List<GameObject>> OnTargetGameObjectsChanged;
         private void Awake()
         {
             Services.Register(this);
@@ -42,9 +45,9 @@ namespace Tools.tools.Runtime.Input
                 Tick();
             }
             UpdateMouseTarget();
-            
+
         }
-        
+
         //更新鼠标目标物体
         void UpdateMouseTarget()
         {
@@ -60,11 +63,52 @@ namespace Tools.tools.Runtime.Input
             // 4. 如果命中，记录目标对象
             if (hit.collider != null)
             {
+                if (this.TragetGameObject!=hit.collider.gameObject)
+                {
+                    OnMouseTargetChanged?.Invoke(hit.collider.gameObject);
+                }
+
                 this.TragetGameObject = hit.collider.gameObject;
             }
             else
             {
+                if (this.TragetGameObject!=null)
+                {
+                    OnMouseTargetChanged?.Invoke(null);
+                }
                 this.TragetGameObject = null;
+            }
+
+            // 5. 使用穿透射线获取所有目标
+            var hits = new RaycastHit2D[32]; // 使用分配的数组以避免GC
+            int hitCount = Physics2D.RaycastNonAlloc(worldPos, Vector2.zero, hits);
+            List<GameObject> newGameObjects = new List<GameObject>();
+            for (int i = 0; i < hitCount; i++)
+            {
+                var h = hits[i];
+                if (h.collider != null)
+                {
+                    newGameObjects.Add(h.collider.gameObject);
+                }
+            }
+
+            bool listChanged = newGameObjects.Count != TargetGameObjects.Count;
+            if (!listChanged)
+            {
+                for (int i = 0; i < newGameObjects.Count; i++)
+                {
+                    if (newGameObjects[i] != TargetGameObjects[i])
+                    {
+                        listChanged = true;
+                        break;
+                    }
+                }
+            }
+
+            if (listChanged)
+            {
+                TargetGameObjects = newGameObjects;
+                OnTargetGameObjectsChanged?.Invoke(TargetGameObjects);
             }
         }
 
@@ -90,7 +134,7 @@ namespace Tools.tools.Runtime.Input
             {
                 bindingsProfile.SetBinding(action,newBinding,false);
             }
-            
+
         }
     }
 }
